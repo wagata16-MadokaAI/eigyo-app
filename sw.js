@@ -1,7 +1,7 @@
 /* まどか営業ナンバーアプリ：画面の部品だけを手元に置く（数字は置かない。出し口 script.google.com への問い合わせには触らない） */
-var C = 'eigyo-app-v6';
-var SHELL = ['./', './index.html', './shim.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
-self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(SHELL); })); self.skipWaiting(); });
+var C = 'eigyo-app-v7';
+var SHELL = ['./', './index.html', './shim.js?v=7', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('eigyo-app-') === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); })); self.clients.claim(); });
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
