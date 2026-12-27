@@ -442,7 +442,9 @@ function renderRep(name){
   const FY=fyOf(STATE.year), isCur=FY===CUR;
   const cur=yrOf(name,FY), prev=yrOf(name,FY-1);
   const tgt=tgtOf(name,FY);
-  const per=cur&&cur.period&&cur.period!=='年間'?cur.period:'1年間';
+  // 年度の実績表がまだ無い年度は、月別の合計を上の売上に出す
+  const mon=!cur&&rmHas(FY)?(()=>{const a=M.map((_,i)=>rmVal(name,FY,i)),n=filled(a);return {S:rmSum(a),P:rmSum(M.slice(0,n).map((_,i)=>rmVal(name,FY-1,i))),sp:n<12?(n>1?'10月〜':'')+M[n-1]:'1年間'}})():null;
+  const per=cur&&cur.period&&cur.period!=='年間'?cur.period:mon?mon.sp:'1年間';
   let h='<div class="chips" role="group" aria-label="担当者を選ぶ">'+REPS.map(n=>'<button type="button" data-rep="'+esc(n)+'" aria-pressed="'+(n===name)+'">'+esc(n)+(n===D.me?'<span class="me">あなた</span>':'')+'</button>').join('')+'</div>';
   h+='<div class="rephead"><h2>'+esc(name)+'</h2><span>'+esc(kindOf(name))+'　'+reiwa(FY)+'</span></div>';
   h+='<div class="tiles">';
@@ -450,11 +452,14 @@ function renderRep(name){
     h+='<div class="tile"><div class="lab">売上（'+reiwa(FY)+'・'+esc(per)+'）'+(prev&&prev.sales?'<span class="chip '+(cur.sales>=prev.sales?'good':'warn')+'">前年度1年分の'+Math.round(cur.sales/prev.sales*100)+'%</span>':'')+'</div>'+
        '<div class="big num">'+bigYen(cur.sales/1000)+'</div>'+
        (prev?'<p class="sub num">前年度（'+reiwa(FY-1)+'・1年間）<b>'+yenY(prev.sales)+'</b>'+(per!=='1年間'?'　※'+reiwa(FY)+'は'+esc(per)+'の分':'')+'</p>':'')+'</div>';
+  }else if(mon){
+    h+='<div class="tile"><div class="lab">売上（'+reiwa(FY)+'・'+esc(per)+'）'+(mon.P>0?'<span class="chip '+(mon.S>=mon.P?'good':'warn')+'">前年同期の'+Math.round(mon.S/mon.P*100)+'%</span>':'')+'</div>'+
+       '<div class="big num">'+bigYen(mon.S/1000)+'</div><p class="sub num">前年の同じ期間 <b>'+yenY(mon.P)+'</b></p></div>';
   }else{
     h+='<div class="tile"><div class="lab">売上（'+reiwa(FY)+'）</div><p class="sub">'+reiwa(FY)+'の売上はまだありません。'+(FY>CUR?'10月分が確定すると表示されます。':'')+'</p>'+(prev?'<p class="sub num">前年度（'+reiwa(FY-1)+'）<b>'+yenY(prev.sales)+'</b></p>':'')+'</div>';
   }
-  if(tgt){const s=cur?cur.sales:0,r=s/tgt*100;
-    h+='<div class="tile"><div class="lab">個人目標の達成率（'+(cur?esc(per):reiwa(FY))+'）<span class="chip '+(r>=100?'good':'warn')+'">'+(r>=100?'▲ 目標超え':'あと '+yenY(tgt-s))+'</span></div>'+
+  if(tgt){const s=cur?cur.sales:mon?mon.S:0,r=s/tgt*100;
+    h+='<div class="tile"><div class="lab">個人目標の達成率（'+(cur||mon?esc(per):reiwa(FY))+'）<span class="chip '+(r>=100?'good':'warn')+'">'+(r>=100?'▲ 目標超え':'あと '+yenY(tgt-s))+'</span></div>'+
        '<div class="big num">'+r.toFixed(1)+'<span class="u">%</span></div><p class="sub num">年間目標 '+yenY(tgt)+'</p><div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,r)+'%"></i></div></div>';
   }else{
     h+='<div class="tile"><div class="lab">個人目標</div><p class="sub">'+reiwa(FY)+'の目標は'+(FY<CUR?'記録がありません。':'まだ入っていません。決まり次第表示されます。')+'</p></div>';
@@ -526,7 +531,7 @@ const rmDiff=(a,b)=>a==null?'—':'<span style="color:var(--'+(a>=b?'good':'bad'
 const rmSum=a=>a.reduce((t,v)=>t+(v||0),0);
 function repMonthHtml(name,FY,per){
   if(!rmHas(FY))return '';
-  const a=M.map((_,i)=>rmVal(name,FY,i)),b=M.map((_,i)=>rmVal(name,FY-1,i)),n=filled(a),S=rmSum(a),P=rmSum(b.slice(0,n)),sp=n<12?'10月〜'+M[n-1]:'1年間';
+  const a=M.map((_,i)=>rmVal(name,FY,i)),b=M.map((_,i)=>rmVal(name,FY-1,i)),n=filled(a),S=rmSum(a),P=rmSum(b.slice(0,n)),sp=n<12?(n>1?'10月〜':'')+M[n-1]:'1年間';
   return '<section class="half"><h2>月ごとの売上</h2><div class="card"><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>'+reiwa(FY)+'</span><span><i class="sw" style="background:var(--ref-2)"></i>'+reiwa(FY-1)+'</span></div><div id="c-repmon"></div><p class="fine" style="margin:4px 4px 0">棒を押すと金額が出ます。'+(n<12?'月別は'+M[n-1]+'分まで入っています'+(per!==sp?'（上の売上は'+esc(per)+'の合計）':'')+'。':'')+'</p></div></section>'+
     '<section class="half"><h2>月ごとの数字（万円）</h2><div class="card"><table style="min-width:0"><thead><tr><th>月</th><th>'+reiwa(FY)+'</th><th>'+reiwa(FY-1)+'</th><th>差</th></tr></thead><tbody>'+M.map((m,i)=>'<tr><td>'+m+'</td><td class="num">'+rmMan(a[i])+'</td><td class="num">'+rmMan(b[i])+'</td><td class="num">'+rmDiff(a[i],b[i])+'</td></tr>').join('')+
     '<tr style="font-weight:700"><td>'+sp+'</td><td class="num">'+rmMan(S)+'</td><td class="num">'+rmMan(P)+'</td><td class="num">'+rmDiff(S,P)+'</td></tr></tbody></table></div></section>';
