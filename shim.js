@@ -53,8 +53,9 @@
       if (k === 'withFailureHandler') return function (f) { ng = f; return o; };
       if (k === 'withUserObject') return function () { return o; };
       return function () {
-        if (k !== 'getCustMonthly') { ng && ng(new Error('アプリでは使えません')); return; }
-        post({ fn: 'eCust', token: token(), args: [].slice.call(arguments) }).then(function (d) {
+        var a = [].slice.call(arguments); if (k === 'getBukken') a = ['bk:' + a[0]]; // 物件も得意先と同じ口で受け取る
+        if (k !== 'getCustMonthly' && k !== 'getBukken') { ng && ng(new Error('アプリでは使えません')); return; }
+        post({ fn: 'eCust', token: token(), args: a }).then(function (d) {
           if (d.error === 'login') { setToken(''); started = false; showLogin(); throw new Error('ログインし直してください'); }
           if (d.error) throw new Error(d.error);
           ok && ok(d.result);

@@ -164,6 +164,90 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
   .filters .frow{flex:1}
   details,.next{max-width:860px}
 }
+@media (min-width:900px){.views{width:500px}}
+#v-bukken .bk-li{cursor:pointer;border-radius:6px}
+#v-bukken .bk-li:hover{background:var(--bg)}
+#v-bukken .bk-li:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#v-bukken .bk-li .nm::after{content:" \203A";color:var(--ink-3);font-weight:700}
+#v-bukken .seg{display:flex;gap:8px}
+#v-bukken .seg button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+#v-bukken .seg span{display:inline-block}
+#v-bukken .seg button[aria-pressed="true"]{border:2px solid var(--accent);color:var(--accent);background:var(--accent-soft)}
+#v-bukken .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#v-bukken .tag.calc,#v-bukken .tag.none{background:var(--good-soft);color:var(--good)}
+#v-bukken .tag.range{background:var(--warn-soft);color:var(--warn)}
+#v-bukken .tag.unk{background:var(--line);color:var(--ink-2)}
+#v-bukken .tag.real{background:var(--accent-soft);color:var(--accent)}
+#v-bukken .hit{color:var(--ink-2);font-size:12px;grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-bukken mark{background:var(--warn-soft);color:inherit;padding:0 1px}
+#v-bukken .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+#v-bukken .kv:last-child{border:0}
+#v-bukken .kv b{white-space:nowrap}
+#v-bukken .kv small{color:var(--ink-3);margin-left:6px}
+#v-bukken .kv.tot{font-weight:700;border-top:2px solid var(--ink)}
+#v-bukken td.w{white-space:normal;text-align:left;min-width:190px;overflow-wrap:anywhere}
+#v-bukken td.z{color:var(--ink-3)}
+@media(min-width:900px){#v-bukken #dt{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;align-items:start}
+#v-bukken #dt>.full{grid-column:1/-1}
+#v-bukken #res{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+#v-bukken .seg{max-width:560px}
+}
+#v-bukken .t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v-bukken .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0 10px;align-items:start}
+#v-bukken .two h2{margin-bottom:8px}
+#v-bukken #score{margin-bottom:22px}
+#v-bukken table.sc,#v-bukken table.pl{min-width:0;width:100%}
+#v-bukken table.sc th,#v-bukken table.sc td{padding-left:4px;padding-right:4px}
+#v-bukken table.sc td.w,#v-bukken table.pl td.w{white-space:normal;overflow-wrap:anywhere}
+#v-bukken table.pl td:nth-child(2),#v-bukken table.pl th:nth-child(2),#v-bukken table.sc td.num{text-align:right}
+#v-bukken table.pl td:nth-child(3),#v-bukken table.pl th:nth-child(3){text-align:left;padding-left:18px}
+#v-bukken table.pl .tot td{font-weight:700;border-top:2px solid currentColor}
+#v-bukken .ln{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+#v-bukken .fix{margin-top:10px}
+#v-bukken .fx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+#v-bukken .fx label{font-size:13px}
+#v-bukken .fx input{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d5dae1;border-radius:10px;margin-top:4px}
+@media(max-width:480px){#v-bukken table.sc{font-size:12px}
+#v-bukken table.sc th,#v-bukken table.sc td{padding-left:2px;padding-right:2px}
+}
+@media(max-width:700px){#v-bukken .t3,#v-bukken .two{grid-template-columns:minmax(0,1fr)}
+#v-bukken .fx{grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-bukken table.pl td:nth-child(3),#v-bukken table.pl th:nth-child(3){padding-left:10px;min-width:9em}
+}
+#v-bukken .jt{margin:0 0 2px;margin-top:12px}
+#v-bukken .jt .lab b{color:var(--ink);font-size:15px}
+#v-bukken .jb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#v-bukken .jb button{font:inherit;text-align:left;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);cursor:pointer}
+#v-bukken .jb button b{display:block;font-size:15px}
+#v-bukken .jb small{color:var(--ink-2);font-size:12px}
+#v-bukken .jb .good{border-left-color:var(--good)}
+#v-bukken .jb .warn{border-left-color:var(--warn)}
+#v-bukken .jb .bad{border-left-color:var(--bad)}
+#v-bukken .jb button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+#v-bukken .jb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#v-bukken .vh{display:flex;align-items:center;gap:12px}
+#v-bukken .vt{font-size:16px;font-weight:700;margin:8px 0 14px}
+#v-bukken .gb{position:relative;height:18px;background:var(--bg);border-radius:5px}
+#v-bukken .gb i{display:block;height:100%;border-radius:5px}
+#v-bukken .gb i.good{background:var(--good)}
+#v-bukken .gb i.warn{background:var(--warn)}
+#v-bukken .gb i.bad{background:var(--bad)}
+#v-bukken .gb u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}
+#v-bukken .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 18px;margin:14px 0 6px}
+#v-bukken .gl div{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:6px}
+#v-bukken .gl span{font-size:12.5px;color:var(--ink-2)}
+#v-bukken .gl b{font-size:18px}
+#v-bukken .gl .me2 b{color:var(--accent)}
+#v-bukken .ad{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:14px 0}
+#v-bukken .ad.g{border-left-color:var(--good)}
+#v-bukken .ad.u{border-left-color:var(--accent)}
+#v-bukken .ad>b{font-size:14px}
+#v-bukken .ad ul{margin:4px 0 0;padding-left:1.2em}
+#v-bukken .ad li{font-size:14.5px;margin:3px 0}
+@media(max-width:700px){#v-bukken .jb{grid-template-columns:minmax(0,1fr)}
+#v-bukken .gl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){#v-bukken #dt table{min-width:0;font-size:12.5px}#v-bukken #dt td.w{min-width:110px}#v-bukken #dt th,#v-bukken #dt td{padding:7px 4px}}
 </style>
 
 </head><body>
@@ -174,6 +258,7 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
     <button type="button" role="tab" id="t-company" data-v="company" aria-selected="true">全社</button>
     <button type="button" role="tab" id="t-rep" data-v="rep" aria-selected="false">担当者</button>
     <button type="button" role="tab" id="t-cust" data-v="cust" aria-selected="false">得意先</button>
+    <button type="button" role="tab" id="t-bukken" data-v="bukken" aria-selected="false">物件</button>
   </div>
   <div class="years" id="years" role="group" aria-label="年度を選ぶ（3つの画面で共通）"></div>
 </header>
@@ -183,12 +268,12 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
 </div>
 <div id="v-rep" class="view" hidden></div>
 <div id="v-cust" class="view" hidden></div>
+<div id="v-bukken" class="view" hidden></div>
 <div id="v-detail" class="view" hidden></div>
 <details>
   <summary>数字の決まりと出どころ</summary>
   <div class="notes"><p>数字の決まりと出どころは、会社のアカウントで開く Web 版の営業ナンバーの、この欄で見られます。</p></div>
 </details>
-<p class="next"><b>次に追加する予定：</b>案件ごとの採算（原価データが必要）。</p>
 </div>
 <div class="tip" id="tip" hidden></div>
 <script>window.addEventListener('error',function(e){var d=document.createElement('div');d.className='jserr';d.style.cssText='background:#fde8e8;color:#8a1c1c;padding:8px 12px;font-size:12px;border-radius:8px;margin:8px 0';d.textContent='表示エラー: '+e.message+' (行'+e.lineno+')';(document.querySelector('.wrap')||document.body).prepend(d)});</script>
@@ -383,7 +468,7 @@ let start='R8';try{const s=localStorage.getItem('mdk-year');if(s&&YEARS.indexOf(
 render(start);
 
 /* ---------- view switching ---------- */
-const VIEWS=['company','rep','cust'];
+const VIEWS=['company','rep','cust','bukken'];
 function curView(){return VIEWS.find(x=>!document.getElementById('v-'+x).hidden)||'company'}
 function showView(v){
   VIEWS.forEach(x=>{document.getElementById('v-'+x).hidden=(x!==v);document.getElementById('t-'+x).setAttribute('aria-selected',x===v)});
@@ -391,6 +476,7 @@ function showView(v){
   try{localStorage.setItem('mdk-view',v)}catch(e){}
   if(v==='rep')renderRep(STATE.rep);
   if(v==='cust')renderCust();
+  document.getElementById('years').hidden=v==='bukken'; if(v==='bukken')BK.show();
   tip.hidden=true;
 }
 document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
@@ -719,6 +805,162 @@ function drawDPeak(avg){
     s+=mLab(H,cx,i)+'<rect x="'+(cx(i)-bw/2)+'" y="'+PT+'" width="'+bw+'" height="'+(H-PT-PB)+'" fill="transparent" data-tip="'+esc(M[i]+'\n平均 '+yenY(v))+'"/>'});
   document.getElementById('d-peak').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="月ごとの平均の売上">'+s+'</svg>';
 }
+
+/* ---------- 物件（仕事の成績を見返す・過去を探す） ---------- */
+const BK=(()=>{
+const box=document.getElementById('v-bukken'),$=s=>box.querySelector(s),$$=s=>[...box.querySelectorAll(s)];
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{return localStorage.getItem('bk-'+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem('bk-'+k,v)}catch(e){}}};
+const nf=s=>String(s).normalize('NFKC').toLowerCase();
+const man=v=>{const a=Math.abs(v)/1e4,w=Math.round(a);if(w>=1e4)return (v<0?'−':'')+Math.floor(w/1e4)+'億'+(w%1e4?w%1e4+'万円':'円');return (v<0?'−':'')+(a>=10||a===0?Math.round(a).toLocaleString():a<.05?'0':a.toFixed(1).replace(/\.0$/,''))+'万円'};
+const rng=(a,b)=>man(a)===man(b)?man(a):(/億/.test(man(a)+man(b))?man(a):man(a).replace('万円',''))+'〜'+man(b);
+const big=v=>man(v).replace(/億円|億|万円/g,'<span class="u">$&</span>');
+const yen=v=>Math.round(v).toLocaleString()+'円', ym=s=>s?`令和${+s.slice(0,4)-2018}年${+s.slice(5,7)}月`:'';
+const fy=s=>+s.slice(0,4)+(+s.slice(5,7)>=10?1:0)-2018;
+const TG={A:'確かさ 高め',B:'確かさ ふつう',C:'確かさ 低い'},CL={A:'calc',B:'range',C:'unk'};
+let D=null,L=[],loading=false,open=0,mode=st.get('mode2','back'),rep=st.get('rep',''),shown=30,cur=[],scroll=0;const cache={};
+const O=r=>{const p=r[9];return {c:r[0],n:r[1],t:r[2],r:r[3],u:r[4],s:r[5],ko:r[6],it:r[7],i:r[8],k:p[0],g0:p[1],sy:p[2],rd:p[3],x:p.slice(4),h:nf(r[1]+' '+r[2]+' '+r[7]).replace(/株式会社|\(株\)/g,'')}};
+const act=c=>{try{return JSON.parse(st.get('act'+c,'{}'))}catch(e){return {}}};
+const G=o=>{const a=act(o.c);return a.g===undefined?o.g0:a.g}, rate=o=>G(o)/o.s, pct=v=>(Math.round(v*100)+'%').replace('-','−');
+const part=(o,y,cut)=>y?o.sy.reduce((t,[d,v])=>t+(fy(d)==y&&(!cut||d<=cut)?v:0),0):o.s, slice=(a,y,cut)=>a.map(o=>{const v=part(o,y,cut);return {o,s:v,g:G(o)*v/o.s}}).filter(x=>x.s);
+const sum=(a,f)=>a.reduce((t,o)=>t+f(o),0), S_=a=>sum(a,x=>x.s),G_=a=>sum(a,x=>x.g),R2=a=>S_(a)?G_(a)/S_(a):0, neg=v=>v<0?' style="color:var(--bad)"':'';
+const KD={'0002':'IJ','0003':'シート','0005':'彫刻・腐食など','0007':'レーザー','0009':'塗装','0015':'点字・UV'};
+function get(key,ok,ng){
+ if(cache[key]){ok(cache[key]);return}
+ const done=t=>{try{cache[key]=JSON.parse(t)}catch(e){ng();return}ok(cache[key])};
+ if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(ng).getBukken(key);
+ else if(window.BUKKEN_TEST)window.BUKKEN_TEST(key).then(done,ng); else ng();}
+function show(){if(D||loading)return;loading=true;box.innerHTML='<div class="empty"><b>物件を読み込んでいます</b>はじめだけ数秒かかります。</div>';
+ get('list',d=>{loading=false;if(!d.list[0][9]){delete cache.list;box.innerHTML='<div class="empty"><b>データを入れ替えています</b>しばらくしてから開き直してください。</div>';return}D=d;KL=d.kl;PM=d.pm;L=d.list.map(O);setup()},
+ ()=>{loading=false;box.innerHTML='<div class="empty"><b>物件を読み込めませんでした</b>電波のよい所で、もう一度お試しください。</div><button type="button" class="more" id="bk-re">もう一度読み込む</button>';$('#bk-re').onclick=show});}
+function setup(){
+ box.innerHTML=`<div id="v-b" class="view">
+ <div class="seg" role="group" aria-label="使い方を選ぶ"><button type="button" data-m="back"><span>仕事の成績を</span><span>見返す</span></button><button type="button" data-m="find"><span>見積の前に</span><span>過去を探す</span></button></div>
+ <div class="chips" id="reps" role="group" aria-label="担当者を選ぶ"></div>
+ <div class="filters"><input id="q" type="search" aria-label="探す言葉" autocomplete="off"><div class="frow"><select id="yr" aria-label="期間"></select><select id="so" aria-label="並べ方"></select></div></div>
+ <div id="score" hidden></div><p class="sum" id="sum" aria-live="polite"></p><section class="card"><div class="list" id="res"></div></section><button type="button" class="more" id="more">もっと見る</button>
+ <p class="fine">${E(D.asof.replace(/-/g,'/'))} 時点のサインジョブズの記録です。金額は税抜。原価と粗利は試算です。社外には見せないでください。</p></div>
+ <div id="v-d" class="view" hidden><button type="button" class="back" id="bk">← 一覧に戻る</button><div id="dt" class="view"></div></div>`;
+ if(!D.reps.includes(rep))rep='';
+ const ys=[...new Set(L.map(o=>fy(o.u)))].sort((a,b)=>b-a);$('#yr').innerHTML='<option value="">すべての年度</option>'+ys.map(y=>`<option value="${y}">令和${y}年度に売上</option>`).join('');
+ $$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;st.set('mode2',mode);$('#q').value='';modeUI();draw()});
+ let tm;$('#q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{shown=30;draw()},150)};$('#yr').onchange=$('#so').onchange=()=>{shown=30;draw()};
+ $('#more').onclick=()=>{shown+=30;draw()};$('#bk').onclick=back;tap($('#res'));modeUI();draw();}
+const tap=e=>{e.onclick=v=>{const l=v.target.closest('[data-c]');if(l)go(+l.dataset.c)};e.onkeydown=v=>{const l=v.target.closest('[data-c]');if(l&&(v.key==='Enter'||v.key===' ')){v.preventDefault();go(+l.dataset.c)}}};
+function modeUI(){const f=mode==='find';$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ $('#q').placeholder=f?'指示書番号・得意先・品名・材料（例：銘板 アクリル 5t）':'指示書番号・得意先・物件名';
+ $('#so').innerHTML=f?'<option value="new">新しい順</option><option value="big">売上が大きい順</option>':'<option value="gd">粗利が大きい順</option><option value="low">粗利率が低い順</option><option value="high">粗利率が高い順</option><option value="new">新しい順</option><option value="re">やり直しの記載がある物件</option>';
+ $('#yr').value=f?'':String(fy(D.asof));shown=30;
+ const rs=[['','全員'],...D.reps.map(r=>[r,r])];
+ $('#reps').innerHTML=rs.map(([v,t])=>`<button type="button" data-r="${E(v)}" aria-pressed="${v===rep}">${E(t)}</button>`).join('');
+ $$('[data-r]').forEach(b=>b.onclick=()=>{rep=b.dataset.r;if(rep!=='*rv')st.set('rep',rep);$$('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));shown=30;draw()});}
+const noOf=x=>{const m=x.replace(/^no\.?/,'').match(/^0*(\d{5,6})(-\d{1,2})?$/);return m?+m[1]:0};
+let nos=[];
+function draw(){const w=nf($('#q').value).split(/\s+/).filter(Boolean);nos=w.map(noOf);
+ if(nos.length&&nos.every(Boolean)){const a=L.filter(o=>nos.some(n=>o.i.includes(n)));if(a.length){$('#score').hidden=true;$('#more').hidden=true;
+  $('#sum').innerHTML=`<b>指示書 ${nos.join('・')}</b> の物件　${a.length}件`;$('#res').innerHTML=a.map(o=>row(o)).join('');return}}
+ nos=nos.filter(Boolean);const y=+$('#yr').value||0,so=$('#so').value,back=mode==='back',now=fy(D.asof);
+ const B=L.filter(o=>(!rep||o.r===rep)&&w.every(x=>o.h.includes(x)));
+ let a=slice(back?B:B.filter(o=>!y||fy(o.u)==y),back?y:0,back&&y===now?D.asof:'');
+ $('#score').hidden=!back;if(back){score(a,B,y,now);if(jd!=='')a=a.filter(x=>ju(fx(x.s,x.g))===+jd)}
+ const all=a.length;if(back&&(so==='low'||so==='high'))a=a.filter(x=>x.s>=30000);const rt=x=>x.g/x.s;
+ if(so==='re')a=a.filter(x=>x.o.rd);
+ a.sort(so==='big'||so==='re'?(p,q)=>q.s-p.s:so==='gd'?(p,q)=>q.g-p.g:so==='low'||so==='high'?(p,q)=>(rt(p)-rt(q))*(so==='low'?1:-1):(p,q)=>q.o.u<p.o.u?-1:q.o.u>p.o.u?1:q.o.c-p.o.c);
+ if(back&&jd==='0'&&so==='gd')a.sort((p,q)=>p.g-q.g);
+ $('#sum').innerHTML=back?`<b>${jd===''?'物件ごとの粗利':`「${JN[jd]}」の物件${jd==='0'&&so==='gd'?'（赤字が大きい順）':''}`}</b>　${all.toLocaleString()}件${a.length<all?`のうち、${so==='re'?'やり直しの記載がある':'売上が小さい物を除いた'}${a.length.toLocaleString()}件`:''}`:`<b>${all.toLocaleString()}件</b>`+(all?`・売上の真ん中の値 ${man(med(a.map(x=>x.s)))}`:'');
+ $('#res').innerHTML=a.slice(0,shown).map(x=>row(x.o,w,x)).join('')||`<div class="empty"><b>見つかりません</b>${nos.length?'この番号の指示書は、まだ売上が立っていないか、令和5年度より前の仕事です。':'言葉を減らすか、年度を「すべて」にしてください。指示書番号は最後のけたまで入れてください。'}</div>`;$('#more').hidden=a.length<=shown;}
+const tbl=(h,rows)=>`<div class="card tblwrap"><table class="sc"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const cells=a=>`<td class="num">${man(S_(a))}</td><td class="num"${neg(G_(a))}>${man(G_(a))}</td><td class="num"><b>${S_(a)<3e5?"—":pct(R2(a))}</b></td>`;
+const by=(a,f)=>{const m=new Map();a.forEach(x=>{const k=f(x.o);if(k)(m.get(k)||m.set(k,[]).get(k)).push(x)});return [...m]};
+function score(a,B,y,now){const pd=(+D.asof.slice(0,4)-1)+D.asof.slice(4),pv=y>6?slice(B,y-1,y===now?pd:''):[],same=y===now?'の同じ日まで':'';
+ const dp=pv.length?Math.round(R2(a)*100)-Math.round(R2(pv)*100):null,q={A:0,B:0,C:0};a.forEach(x=>q[x.o.k]+=x.s);const t=S_(a)||1;
+ const ys=[now,now-1,now-2,now-3].map(n=>[n,slice(B,n,n===now?D.asof:'')]).filter(x=>x[1].length);
+ const T=(k,b,s_)=>`<div class="tile"><div class="lab">${k}</div><div class="big num">${b}</div><p class="sub">${s_}</p></div>`,mu=v=>`<span${neg(v)}>${big(v)}</span>`;
+ $('#score').innerHTML=!a.length?'':`<div class="tiles t3">${T('売上',mu(S_(a)),`${a.length.toLocaleString()}件${pv.length?`・前年${same}は ${man(S_(pv))}`:''}`)}${T('粗利（試算）',mu(G_(a)),pv.length?`前年${same}は ${man(G_(pv))}`:'売上から材料・外注・施工・作業を引いた額')}${T('粗利率',`<span${neg(R2(a))}>${(R2(a)*100).toFixed(0)}<span class="u">%</span></span>`,dp===null?'':dp===0?`前年${same}と同じ`:`前年${same}より ${Math.abs(dp)}点 ${dp>0?'良い':'悪い'}`)}</div>
+ <div class="tile jt"><div class="lab"><span>損益分岐点（原価の合計） <b class="num">${man(S_(a)-G_(a))}</b></span><span class="chip ${JC[ju(fx(S_(a),G_(a)))]}">全体で ${ka(fx(S_(a),G_(a)))}</span></div><div class="jb" role="group" aria-label="判定で絞る">${[2,1,0].map(i=>{const b=a.filter(x=>ju(fx(x.s,x.g))===i);return `<button type="button" data-j="${i}" aria-pressed="${jd===String(i)}" class="${JC[i]}"><b>${JN[i]}　${b.length.toLocaleString()}件</b><small>${JT[i]}<br>売上 ${man(S_(b))}</small></button>`}).join('')}</div><p class="fine">掛け＝売上÷原価。${ka(KL)}（粗利率${pct(1-1/KL)}）で、会社の経費まで賄える計算です。押すと、その物件だけに絞ります。</p></div>
+ <div class="two"><section><h2>年度ごと</h2>${tbl(['年度','売上','粗利','率'],ys.map(([n,b])=>`<tr><td>令和${n}年度${n===now?'<small> 途中</small>':''}</td>${cells(b)}</tr>`))}</section>
+ ${rep?`<section><h2>得意先（粗利が大きい順）</h2>${tbl(['得意先','売上','粗利','率'],by(a,o=>o.t).sort((p,q)=>G_(q[1])-G_(p[1])).slice(0,6).map(([k,b])=>`<tr><td class="w">${E(k)}</td>${cells(b)}</tr>`))}</section>`
+  :`<section><h2>担当者</h2>${tbl(['担当者','売上','粗利','率'],by(a,o=>o.r).filter(x=>D.reps.includes(x[0])).sort((p,q)=>G_(q[1])-G_(p[1])).map(([k,b])=>`<tr><td><button type="button" class="ln" data-go="${E(k)}">${E(k)}</button></td>${cells(b)}</tr>`))}</section>`}
+ </div><p class="fine">売上のうち、確かさ「高め」${pct(q.A/t)}・「ふつう」${pct(q.B/t)}・「低い」${pct(q.C/t)}。全体の材料費と外注は会社の実際の仕入に合わせています。売上が小さい所の率は「—」です。1件ごとの数字は大きくずれることがあります。</p>`;
+ $$('[data-j]').forEach(b=>b.onclick=()=>{jd=jd===b.dataset.j?'':b.dataset.j;shown=30;draw()});
+ $$('[data-go]').forEach(b=>b.onclick=()=>{const x=$$('[data-r]').find(z=>z.dataset.r===b.dataset.go);x.click();scrollTo(0,0)});}
+let KL=0,jd='',PM={};
+const fx=(s,g)=>s-g>0?s/(s-g):99, ka=f=>f>=10?'10掛け以上':(Math.floor(f*10+1e-6)/10).toFixed(1)+'掛け', ju=f=>f>=KL?2:f>=1?1:0;
+const JN=['原価割れ','あと一歩','順調'],JC=['bad','warn','good'],JT=['売上が原価に届いていない','原価は回収、会社の経費には足りない','会社の経費まで賄えた'];
+const chip=f=>`<span class="chip ${JC[ju(f)]}">${ka(f)}・${JN[ju(f)]}</span>`;
+function peers(o){const f=p=>p.c!==o.c&&p.ko===o.ko&&p.k!=='C'&&p.s-p.g0>0,z=p=>p.s>o.s/3&&p.s<o.s*3;let a=o.ko?L.filter(p=>f(p)&&z(p)):[];if(a.length<8)return null;
+ const h=a.filter(p=>p.x[6]>p.x[7]);return {n:a.length,f:med(a.map(p=>fx(p.s,p.g0))),lab:h.length>=8?med(h.map(p=>p.x[3]/p.s)):null}}
+const TIP={'原稿':'原稿・データ作成の費用を、製作費と分けて見積に載せる','製版':'版代と校正の回数を、見積に書いておく','塗装':'色数と塗装の手間を、1色ごとの金額で載せる','シート':'シート貼りの手間を、材料と分けて載せる','IJ':'出力と貼りの手間を、枚数ごとに載せる','レーザー':'同じ材料の仕事とまとめて切る','印刷':'同じ色の仕事とまとめて刷る'};
+function advise(o,d,v){const {s,m,ot,se,lb,rw,any,hr}=v,be=m+ot+se+lb+rw,f=be>0?s/be:99,j=ju(f),p=peers(o),good=[],up=[],c=d.cat,x=d.x,known=hr||d.rec>d.est,few=!hr&&x.why.some(w=>/^作業時間の記録/.test(w)),pc=a=>pct(a/s);
+ const hs=Object.entries(d.kh).filter(h=>h[1][0]>0).sort((a,b)=>b[1][0]-a[1][0]),all=d.nl<=d.lines.length;
+ if(p&&f>=p.f*1.15)good.push(`似た仕事（${p.n}件）の真ん中は${ka(p.f)}。それより高い値段で受けられています`);
+ if(p&&p.lab&&known&&!few&&lb<s*p.lab*.8)good.push(`作業が短く収まりました。作業の費用は売上の${pc(lb)}で、似た仕事の${pct(p.lab)}より少なめです`);
+ if(j===2&&(c['施工']||0)>0&&se>0&&c['施工']>=se*1.3)good.push(`施工も、原価の${ka(c['施工']/se)}で受けられています`);
+ if(p&&p.lab&&known&&lb>s*p.lab*1.3&&lb-s*p.lab>=3000){const t=hs[0];up.push([lb-s*p.lab,`作業が似た仕事より約${man(lb-s*p.lab)}分多めです。${t&&!hr?`いちばん長いのは${t[0]}の${t[1][0]}時間。`:''}${t&&TIP[t[0]]?TIP[t[0]]:'見積の前に、作業時間の見込みを確かめる'}`])}
+ const gk=(d.kh['原稿']||[0])[0];if(all&&gk>=1&&d.lines.length&&!d.lines.some(l=>l[4]>0&&/データ|原稿|製版|版代|校正|デザイン|版下/.test(l[0])))up.push([gk*PM.w,`原稿の作業が${gk}時間ありますが、見積に原稿・データの行がありません。次は約${man(gk*PM.w*KL)}を目安に載せる`]);
+ const nb=-(c['値引き']||0);if(nb>=s*.03&&nb>=1000)up.push([nb/2,`値引きが${man(nb)}ありました。半分に抑えられれば、利益が${man(nb/2)}増えます`]);
+ if(x.man>0&&!x.sa&&c['施工']<se*1.2)up.push([se*.3,`施工の売りは1人工あたり約${man(c['施工']/x.man)}で、仮の原価${man(PM.m)}とほぼ同じです。施工にも利益を乗せる`]);
+ if(ot>s*.3&&j<2)up.push([ot*.2,`外注が売上の${pc(ot)}を占めます。外注費に2割乗せると、利益が約${man(ot*.2)}増えます`]);
+ if(x.tr===2)up.push([m*.5,'検品の基準を先に決め、予備に作る分も単価に入れる']);
+ else if(x.rd)up.push([be*.1,`やり直しの記載が${x.rd}枚あります。校正の確認と、有償にする条件を先に決める`]);
+ up.sort((a,b)=>b[0]-a[0]);const to=t=>`${man(be*t)}（今回より＋${man(be*t-s)}）`;
+ let u=up.slice(0,2).map(z=>z[1]);
+ if(!u.length&&j<2)u=[s<3e4?`小さい仕事は準備の手間で利益が消えやすいので、ほかの仕事とまとめて受けるか、最低の金額を決めておく`:p&&p.f>f*1.1?`似た仕事の真ん中は${ka(p.f)}。同じなら売上は${to(p.f)}`:`同じ内容なら、${to(KL)}で会社の経費まで賄えます`];
+ if(!u.length)u=[p&&f<p.f*.9?`似た仕事の真ん中は${ka(p.f)}なので、まだ上げる余地があります。同じなら売上は${to(p.f)}`:`今回の値段を次の見積の基準にして、${ka(KL)}（${man(be*KL)}）より下げない`];
+ const sure=any||x.lo>=0,head=be<=0?'原価の記録がなく、判定できません':j===2?few?'数字の上では順調です。作業時間の記録が少ないので、良く出すぎているかもしれません':sure?'よくできた仕事です。会社の経費まで賄えています':'順調の見込みです。ただ、試算の幅は広めです':j===1?`原価は回収できています。会社の経費まで賄うには、あと${man(be*KL-s)}でした`:any||x.hi<0?`原価割れです。原価に${man(be-s)}足りませんでした`:`原価割れかもしれません。試算では原価に${man(be-s)}足りません`;
+ if(j===0&&!known)u.push('作業時間の半分以上が推測です。日報に時間を入れると、本当に原価割れかが分かります');
+ return {be,f,j,p,head,good:good.slice(0,2),up:be>0?u.slice(0,2):[]}}
+function gauge(o,a){const mx=Math.max(o.s,a.be*KL)*1.06,x=v=>Math.min(100,v/mx*100).toFixed(1);
+ return `<div class="gz" role="img" aria-label="損益分岐点 ${man(a.be)}、会社の経費まで賄える額 ${man(a.be*KL)}、今回の売上 ${man(o.s)}"><div class="gb"><i class="${JC[a.j]}" style="width:${x(o.s)}%"></i><u style="left:${x(a.be)}%"></u><u style="left:${x(a.be*KL)}%"></u></div></div>
+ <div class="gl"><div><span>損益分岐点（原価）</span><b class="num">${man(a.be)}</b></div><div><span>会社の経費まで賄える額（${ka(KL)}）</span><b class="num">${man(a.be*KL)}</b></div>${a.p?`<div><span>似た仕事の真ん中（${ka(a.p.f)}）</span><b class="num">${man(a.be*a.p.f)}</b></div>`:''}<div class="me2"><span>今回の売上（${ka(a.f)}）</span><b class="num">${man(o.s)}</b></div></div>`}
+const med=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
+function row(o,w=[],z){z??={s:o.s,g:G(o)};let hit='';const x=w.find(x=>!nf(o.n+o.t).includes(x));if(x){const t=o.it.normalize('NFKC'),i=nf(t).indexOf(x);if(i>=0)hit=`<div class="hit">${i>14?'…':''}${E(t.slice(Math.max(0,i-14),i))}<mark>${E(t.slice(i,i+x.length))}</mark>${E(t.slice(i+x.length,i+60))}</div>`}
+ const b=mode==='back',g=z.g,v=b?`<span${neg(g)}>${man(g)}</span>`:man(o.s);
+ return `<div class="li bk-li" role="button" tabindex="0" data-c="${o.c}"><div class="nm">${E(o.n||'（名前なし）')}</div><div class="v num">${v}</div>${hit}<div class="sb"><span>指示書 ${ino(o)}・${E(o.t)}・${E(o.r||'担当なし')}・${ym(o.u)}${b?`・売上 ${man(z.s)}${z.s<o.s*.99?`（物件全体 ${man(o.s)}）`:''}・粗利率 ${pct(rate(o))}・損益分岐点 ${man(z.s-z.g)}`:''}</span>${b?chip(fx(o.s,G(o))):''}${act(o.c).g!==undefined?'<span class="tag real">実際の金額を入力ずみ</span>':b?`<span class="tag ${CL[o.k]}">${TG[o.k]}</span>`:''}${b&&o.rd?'<span class="tag unk">やり直しの記載</span>':''}</div></div>`}
+const ino=o=>{const h=o.i.find(n=>nos.includes(n))??o.i[0];return h?h+(o.i.length>1?` ほか${o.i.length-1}枚`:''):'なし'};
+function back(){open=0;$('#v-d').hidden=true;$('#v-b').hidden=false;draw();window.scrollTo(0,scroll)}
+function go(c){const o=L.find(x=>x.c===c);if(!o)return;if(!open)scroll=window.scrollY;open=c;$('#v-b').hidden=true;$('#v-d').hidden=false;window.scrollTo(0,0);
+ $('#dt').innerHTML='<div class="empty"><b>内訳を読み込んでいます</b></div>';const ng=()=>{if(open===c)$('#dt').innerHTML='<div class="empty"><b>内訳を読み込めませんでした</b>一覧に戻って、もう一度開いてください。</div>'};
+ get('d'+c%100,all=>{if(open!==c)return;const v=all[c];if(!v||!v.p){ng();return}
+  detail(c,o,{lines:v.l,nl:v.nl,notes:v.m,sh:v.sh,rec:v.h,kh:v.kh,est:v.p.est,cat:v.p.cat,mb:v.p.mb,si:v.p.si,x:v.p.x})},ng)}
+function detail(c,o,d){
+ const x=d.x,tag=(t,k)=>`<span class="tag ${k}">${t}</span>`;
+ const kv=(a,b,t='')=>`<div class="kv"><span>${a} ${t}</span><b class="num">${b}</b></div>`;
+ const sim=L.filter(p=>p.c!==c&&p.s>o.s/3&&p.s<o.s*3).map(p=>[p,(p.ko===o.ko&&o.ko?2:0)+(p.t===o.t?1.5:0)+toks(o).filter(w=>p.h.includes(w)).length*1.2]).filter(p=>p[1]>=2.7).sort((a,b)=>b[1]-a[1]||(b[0].u>a[0].u?1:-1)).slice(0,6);
+ const hs=Object.entries(d.kh);
+ $('#dt').innerHTML=`<div class="rephead full"><h2>${E(o.n||'（名前なし）')}</h2><span>${E(o.t)}・${E(o.r||'担当なし')}・指示書 ${ino(o)}・売上 ${ym(o.u)}</span></div>
+ <div class="tiles full"><div class="tile"><div class="lab">売上（実績）</div><div class="big num">${big(o.s)}</div><p class="sub">指示書 ${d.sh}枚・記録された作業 ${d.rec}時間</p></div>
+ <div class="tile" id="gt"></div></div>
+ <section class="full"><h2>この仕事の見立て</h2><div class="card" id="adv"></div></section>
+ <section class="full"><h2>損益（試算）</h2><div class="card tblwrap"><table class="pl"><thead><tr><th>区分</th><th>金額</th><th>根拠</th></tr></thead><tbody id="pl"></tbody></table></div>
+ <details class="fix"><summary>実際の金額が分かる時は、ここに入れる</summary><div class="fx">${[['m','材料費'],['o','外注'],['e','施工'],['h','作業時間（時間）'],['r','やり直しでかかった分']].map(([k,t])=>`<label>${t}<input type="number" min="0" inputmode="numeric" data-f="${k}" value="${act(c)[k]??''}"></label>`).join('')}</div><p class="fine">入れた所だけ実額になり、粗利を計算し直します。空にすると推測に戻ります。入れた金額は、この端末の中だけに残ります。ほかの人の画面は変わりません。</p></details></section>
+ <section class="full"><h2>指示書</h2><div class="card tblwrap"><table class="pl"><thead><tr><th>番号</th><th>見積額</th><th>内容</th></tr></thead><tbody>${[...d.si].sort((a,b)=>nos.includes(b[0])-nos.includes(a[0])||!!b[4]-!!a[4]).slice(0,30).map(s=>`<tr${nos.includes(s[0])?' style="font-weight:700"':''}><td class="num">${s[0]}</td><td class="num">${s[3].toLocaleString()}</td><td class="w">${E(s[1])}<small> ${ym(s[2])}受注</small>${s[4]?`<div><span class="tag unk">やり直しの記載</span> <small>…${E(s[4])}…</small></div>`:''}</td></tr>`).join('')}</tbody></table>${d.sh>30?`<p class="fine">ほか${d.sh-Math.min(30,d.si.length)}枚</p>`:''}${x.rd?'<p class="fine">「やり直しの記載」は指示書の文章から拾っています。お客様の都合で有償のものも混ざります。</p>':''}</div></section>
+ <section><h2>見積の内訳</h2><div class="card tblwrap"><table><thead><tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th></tr></thead><tbody>${d.lines.map(l=>`<tr><td class="w ${l[4]?'':'z'}">${E(l[0])}</td><td class="num">${l[1]?l[1].toLocaleString()+E(l[2]):''}</td><td class="num">${l[3]?Math.round(l[3]).toLocaleString():''}</td><td class="num ${l[4]<0?'neg':''}">${l[4]?Math.round(l[4]).toLocaleString():''}</td></tr>`).join('')||'<tr><td>記録なし</td></tr>'}</tbody></table>${d.nl>d.lines.length?`<p class="fine">ほか${d.nl-d.lines.length}行</p>`:''}</div></section>
+ <section><h2>作業時間</h2><div class="card">${hs.map(([a,h])=>kv(E(a),h[0]?h[0]+'時間':'記録なし',h[2]?`<small>時間の記録なし ${h[2]}件</small>`:'')).join('')||'<p class="fine">記録がありません</p>'}</div></section>
+ <section><h2>指示書のメモ</h2><div class="card">${Object.entries(d.notes).map(([a,v])=>`<div class="kv"><span><b>${E(a)}</b>　${v.map(E).join(' ／ ')}</span></div>`).join('')||'<p class="fine">メモがありません</p>'}</div></section>
+ <section class="full"><h2>似た物件</h2><div class="card list" id="sim">${sim.map(p=>row(p[0])).join('')||'<p class="fine">見つかりませんでした</p>'}</div></section>
+`;
+ tap($('#sim'));
+ const pl=()=>{const a=act(c),W=PM.w,has=k=>a[k]!==undefined,m=has('m')?a.m:x.m,ot=has('o')?a.o:x.o,se=has('e')?a.e:x.se,lb=has('h')?a.h*W:x.lab,rw=has('r')?a.r:0,any=['m','o','e','h','r'].some(has),g=o.s-m-ot-se-lb-rw;
+  if(any)a.g=g;else delete a.g;st.set('act'+c,JSON.stringify(a));
+  const tg=(k,real)=>has(k)?tag('入力した実額','real'):real?tag('仕入の実額','real'):'';
+  const lo=any?g:x.lo,hi=any?g:x.hi,P=v=>pct(v/o.s);
+  $('#gt').innerHTML=`<div class="lab">粗利（試算） <span class="tag ${any?'real':CL[o.k]}">${any?'実額を反映':TG[o.k]}</span></div><div class="big num"${neg(g)}>${big(g)}　${P(g)}</div><p class="sub">${any?'入力した金額で計算し直した粗利です':`ありそうな幅は ${P(lo)}〜${P(hi)}${x.why.length?'。'+E(x.why.join('、')):''}`}</p>`;
+  const A=advise(o,d,{s:o.s,m,ot,se,lb,rw,any,hr:has('h')}),li=(k,t,z)=>z.length?`<div class="ad ${k}"><b>${t}</b><ul>${z.map(q=>`<li>${E(q)}</li>`).join('')}</ul></div>`:'';
+  $('#adv').innerHTML=(A.be>0?`<div class="vh"><span class="big num">${ka(A.f).replace(/掛け.*/,'<span class="u">$&</span>')}</span><span class="chip ${JC[A.j]}">${JN[A.j]}</span></div>`:'')+`<p class="vt">${E(A.head)}</p>${A.be>0?gauge(o,A):''}${li('g','良かった点',A.good)}${li('u',A.j===2?'次も利益を守るなら':'次に利益を増やすなら',A.up)}<p class="fine">原価は試算なので、${any?'入力していない所は推測のままです':`掛けは${ka(fx(o.s,x.lo))}〜${ka(fx(o.s,x.hi))}の幅があります`}。コメントは記録から自動で選んでいます。</p>`;
+  const tr=(k,v,w,t='')=>`<tr><td>${k} ${t}</td><td class="num">${Math.round(v).toLocaleString()}</td><td class="w">${w}</td></tr>`;
+  $('#pl').innerHTML=tr('売上',o.s,'サインジョブズの売上の合計')
+  +tr('材料費',m,has('m')?'':x.ma?'スマイルの仕入とつながった額':m?'工程と売上の大きさから配分し、合計を会社の仕入に合わせた額'+(d.mb.length?`。見積から読めた材料：${d.mb.map(E).join('、')}`:''):'製作品がないため0円',tg('m',x.ma)).replace('</td></tr>',(has('m')||x.ma||!x.tr?'':(x.tm?'<br>見積の寸法と個数から計算。':'<br>')+(x.tr===2?PM.t2:PM.t1))+'</td></tr>')
+  +tr('外注',ot,has('o')?'':x.ok==='act'?'スマイルの仕入とつながった額':x.ok==='est'?`見積の外注の行 × ${PM.o}`:x.ok==='gx'?'外注した記録はあるが金額が不明。会社の外注費から配分':'外注の記録なし',tg('o',x.ok==='act'))
+  +tr('施工',se,has('e')?'':x.sa?'スマイルの仕入とつながった額':x.man?`${x.man}人工 × ${PM.m.toLocaleString()}円`:se?`見積の施工の行 × ${PM.s}`:'施工の行なし',tg('e',x.sa))
+  +tr('社内の作業',lb,`${has('h')?a.h+'時間':`記録 ${d.rec}時間${d.est?`＋記録なしの推測 ${d.est}時間`:''}`} × ${W.toLocaleString()}円${x.tr===2&&d.est&&!has('h')?'<br>'+PM.t3:''}`,tg('h'))
+  +(has('r')||x.rd?tr('やり直し',rw,has('r')?'':`指示書${x.rd}枚に記載あり。${x.tr===2?'ロスの分は、材料費と作業時間の中で見ています':'いくらかかったかは記録がなく、0円のまま'}`,tg('r')):'')
+  +`<tr class="tot"><td>粗利（試算）</td><td class="num"${neg(g)}>${Math.round(g).toLocaleString()}</td><td>粗利率 ${P(g)}</td></tr>`;};
+ pl();$$('[data-f]').forEach(i=>i.oninput=()=>{const a=act(c),v=i.value;if(v===''||!(+v>=0))delete a[i.dataset.f];else a[i.dataset.f]=+v;st.set('act'+c,JSON.stringify(a));pl()});}
+const STOP=/^(工事|新築|改修|の件|一式|サイン|案内|表示|データ|追加|製作|取付|変更)$/;
+const toks=o=>[...new Set((nf(o.n+' '+o.it).match(/[一-龠々]{2,}|[ァ-ヶー]{3,}|[a-z]{2,}\d*t?/g)||[]).filter(w=>!STOP.test(w)))].slice(0,14);
+return {show};
+})();
 
 /* ---------- start ---------- */
 (function(){let v='company',r=null;try{v=localStorage.getItem('mdk-view')||'company';r=localStorage.getItem('mdk-rep')}catch(e){}
