@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="営業ナンバー"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <script>window.APP_CFG={"api": "https://script.google.com/macros/s/AKfycbx_Jjl3Wxd9OB-EMujvaDqga1hagJeOtrfUcA3jV_a6irXw6duIWutGnLltRIuQnVrOPQ/exec", "login": "https://script.google.com/a/macros/spmadoka.co.jp/s/AKfycbzXrAh3QTsczVwu1NDtfGiI7oieNcMTdriVhc3BYpdOp3bTZ50k4Wm3-f-WVCkFAgD3Nw/exec"}</script>
-<script src="shim.js?v=7"></script>
+<script src="shim.js?v=8"></script>
 
 <title>まどか営業ナンバー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,6 +248,9 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
 #v-bukken .gl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){#v-bukken #dt table{min-width:0;font-size:12.5px}#v-bukken #dt td.w{min-width:110px}#v-bukken #dt th,#v-bukken #dt td{padding:7px 4px}}
+.sokuho{border:1.5px dashed var(--accent);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;background:var(--surface)}
+.sokuho .sk{display:flex;flex-direction:column;gap:6px}.sk-c{background:var(--warn-soft);color:var(--warn)}.sk-n{margin:0;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:899px){#main{display:flex;flex-direction:column;gap:20px}}
 </style>
 
 </head><body>
@@ -298,6 +301,26 @@ const pct=(a,b)=>b?Math.round(a/b*1000)/10:null;
 const signPct=p=>(p>=0?'+':'−')+Math.abs(p).toFixed(1)+'%';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* ---------- 速報（まだ確定していない月の売上。サインジョブズから毎日自動） ---------- */
+const SK=(()=>{let d=null,wait=null;
+const load=()=>wait||(wait=new Promise((ok,ng)=>{const done=t=>{try{d=JSON.parse(t).sokuho||null}catch(e){ng(e);return}ok()};
+  if(window.google&&google.script&&google.script.run)google.script.run.withSuccessHandler(done).withFailureHandler(ng).getBukken('d0');
+  else if(window.BUKKEN_TEST)window.BUKKEN_TEST('d0').then(done,ng); else ng();}).catch(e=>{wait=null;throw e}));
+const ymOf=(fy,i)=>(i<3?fy-1:fy)+'-'+('0'+((i+9)%12+1)).slice(-2);
+function show(yk,y,nS){const t=new Date(),fy=t.getFullYear()+(t.getMonth()>=9?1:0);if(fyOfK(yk)!==fy||nS>11)return;
+  const e=document.createElement('div');e.className='sokuho';e.innerHTML='<p class="sub">速報を読んでいます…</p>';document.getElementById('main').prepend(e);
+  load().then(()=>{if(!e.isConnected)return;let h='';
+    if(d)for(let i=nS;i<12;i++){const v=d.m[ymOf(fy,i)];if(!v)continue;
+      const now=ymOf(fy,i)===d.asof.slice(0,7),tg=y.target[i],day=d.asof.slice(5).split('-').map(Number).join('/'),q=tg?Math.round(v[0]/tg/10):null;
+      h+='<div class="sk"><div class="lab">'+M[i]+'の売上（速報・'+day+'時点）<span class="chip sk-c">'+(now?'月の途中':'確定待ち')+'</span></div><div class="big num">'+bigYen(v[0]/1000)+'</div>'+
+        (tg?'<div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,q)+'%"></i></div><p class="sub num">'+M[i]+'の目標 '+yen(tg)+' の <b>'+q+'%</b></p>':'')+
+        '<p class="sub num">前年の'+(now?'同じ日まで':'同じ月')+'は '+yen(v[2]/1000)+'</p>'+
+        (v[1]>v[0]?'<p class="sub num">このあと月末までの日付で登録済みの分を入れると '+yen(v[1]/1000)+'</p>':'')+'</div>'}
+    if(!h){e.remove();return}
+    e.innerHTML=h+'<p class="sk-n">サインジョブズの売上を毎日自動で集計しています（前年も同じ集計）。確定の数字とは集計のもとが違い、月によっては2〜3割ずれます。下の達成率には入れていません。</p>'})
+  .catch(()=>{if(e.isConnected)e.innerHTML='<p class="sub">速報を読めませんでした。開き直すと、もう一度読みます。</p>'})}
+return {show};})();
+
 function render(yk){
   syncYears(yk);
   try{localStorage.setItem('mdk-year',yk)}catch(e){}
@@ -310,6 +333,7 @@ function render(yk){
     main.innerHTML='<div class="tiles"><div class="empty"><b>10月分の数字が確定すると、ここに表示されます</b>毎月の数字は1か月遅れで確定するため、最初の表示は11月ごろの予定です。<br>今期の目標：年間 <b style="display:inline;font-size:inherit">'+yen(annT)+'</b>（60期予想）</div></div>'+
       '<section><h2>月ごとの目標（60期予想）</h2><div class="card tblwrap"><table><thead><tr><th>月</th><th>目標</th><th>前年の実績</th></tr></thead><tbody>'+
       M.map((m,i)=>'<tr><td>'+m+'</td><td class="num">'+yen(y.target[i])+'</td><td class="num">'+(p.sales[i]!=null?yen(p.sales[i]):'<span class="na">未確定</span>')+'</td></tr>').join('')+'</tbody></table></div></section>';
+    SK.show(yk,y,0);
     return;
   }
   const cumS=sum(y.sales,nS), cumT=sum(y.target,nS), rate=pct(cumS,cumT);
@@ -367,7 +391,7 @@ function render(yk){
     '</tbody></table></div></section>';
   h+='<section class="half"><h2>年間売上のうつりかわり</h2><div class="card"><div class="legend"><span><i class="sw" style="background:var(--ref-2)"></i>過去の年度</span><span><i class="sw" style="background:var(--accent)"></i>'+NAMEOF(yk)+'</span></div><div id="c-annual"></div></div></section>';
   main.innerHTML=h;
-  drawSales(y,p,nS); drawProfit(y,p,nP); drawClients(y,p,av); drawAnnual(yk,y,nS);
+  SK.show(yk,y,nS); drawSales(y,p,nS); drawProfit(y,p,nP); drawClients(y,p,av); drawAnnual(yk,y,nS);
 }
 
 /* ---------- charts (inline SVG, one scale each) ---------- */
