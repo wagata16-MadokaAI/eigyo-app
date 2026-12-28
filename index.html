@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="営業ナンバー"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <script>window.APP_CFG={"api": "https://script.google.com/macros/s/AKfycbx_Jjl3Wxd9OB-EMujvaDqga1hagJeOtrfUcA3jV_a6irXw6duIWutGnLltRIuQnVrOPQ/exec", "login": "https://script.google.com/a/macros/spmadoka.co.jp/s/AKfycbzXrAh3QTsczVwu1NDtfGiI7oieNcMTdriVhc3BYpdOp3bTZ50k4Wm3-f-WVCkFAgD3Nw/exec"}</script>
-<script src="shim.js?v=8"></script>
+<script src="shim.js?v=9"></script>
 
 <title>まどか営業ナンバー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -250,6 +250,9 @@ summary{cursor:pointer;font-weight:700;font-size:14px}
 @media (max-width:600px){#v-bukken #dt table{min-width:0;font-size:12.5px}#v-bukken #dt td.w{min-width:110px}#v-bukken #dt th,#v-bukken #dt td{padding:7px 4px}}
 .sokuho{border:1.5px dashed var(--accent);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:14px;background:var(--surface)}
 .sokuho .sk{display:flex;flex-direction:column;gap:6px}.sk-c{background:var(--warn-soft);color:var(--warn)}.sk-n{margin:0;font-size:12.5px;color:var(--ink-3)}
+#main .sokuho .sk-t{padding-bottom:16px;border-bottom:1px solid var(--line)}.sk-b{display:flex;gap:2px;height:12px}.sk-b i,.sk-b u{display:block;border-radius:3px}.sk-b i,.sk-t dt i{background:var(--accent)}.sk-b u,.sk-t dt u{background:var(--ref-2)}
+.sk-t dl{margin:0;display:flex;flex-direction:column;gap:4px}.sk-t dl div{display:flex;justify-content:space-between;gap:12px}.sk-t dt i,.sk-t dt u{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}.sk-t dd{margin:0;font-weight:700;white-space:nowrap}.sk-t .g{font-size:13px;color:var(--ink-3)}.sk-t .g dd{font-weight:400}
+.sk-w{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13.5px}
 @media (max-width:899px){#main{display:flex;flex-direction:column;gap:20px}}
 </style>
 
@@ -317,9 +320,21 @@ function show(yk,y,nS){const t=new Date(),fy=t.getFullYear()+(t.getMonth()>=9?1:
         '<p class="sub num">前年の'+(now?'同じ日まで':'同じ月')+'は '+yen(v[2]/1000)+'</p>'+
         (v[1]>v[0]?'<p class="sub num">このあと月末までの日付で登録済みの分を入れると '+yen(v[1]/1000)+'</p>':'')+'</div>'}
     if(!h){e.remove();return}
+    const R=v=>Math.round(v/10),W=v=>yen(v*10),mm=(a,b)=>(a===b?'':M[a].replace('月','')+'〜')+M[b],day=d.asof.slice(5).split('-').map(Number).join('/');
+    let all=0,ok=true,add=0,last=nS;for(let i=0;i<12;i++){const k=ymOf(fy,i);if(k>d.asof.slice(0,7))break;const v=d.m[k];if(!v){ok=false;break}all+=v[0];if(i>=nS){add+=v[0];last=i}}
+    if(ok&&nS>0&&add>0){const s=R(sum(y.sales,nS)),q=R(add/1000),t=R(all/1000),g=t-s-q,w=s/(s+q)*100;
+      h='<div class="sk sk-t"><div class="lab">今日までの売上（'+day+'時点）<span class="chip sk-c">速報こみ</span></div><div class="big num">'+bigYen(t*10)+'</div>'+
+        '<div class="sk-b" aria-hidden="true"><i style="width:'+w+'%"></i><u style="width:'+(100-w)+'%"></u></div>'+
+        '<dl class="num"><div><dt><i></i>'+mm(0,nS-1)+'（確定）</dt><dd>'+W(s)+'</dd></div><div><dt><u></u>'+mm(nS,last)+'（速報）</dt><dd>＋'+W(q)+'</dd></div>'+
+        (g?'<div class="g"><dt>集計のもとの違い（'+mm(0,nS-1)+'分）</dt><dd>'+(g<0?'−':'＋')+W(Math.abs(g))+'</dd></div>':'')+'</dl>'+
+        '<p class="sub">「物件」の画面の売上と同じ数字です。下の達成率は'+M[nS-1]+'までの確定分だけで、<b>'+mm(nS,last)+'の売上はまだ入っていません</b>。</p></div>'+h}
     e.innerHTML=h+'<p class="sk-n">サインジョブズの売上を毎日自動で集計しています（前年も同じ集計）。確定の数字とは集計のもとが違い、月によっては2〜3割ずれます。下の達成率には入れていません。</p>'})
   .catch(()=>{if(e.isConnected)e.innerHTML='<p class="sub">速報を読めませんでした。開き直すと、もう一度読みます。</p>'})}
-return {show};})();
+// 物件の画面に添える一言：会社の実績との差
+function why(rep){const n=new Date(),fy=n.getFullYear()+(n.getMonth()>=9?1:0),y=D.years[keyOf(fy)];if(!y)return'';const nS=filled(y.sales);if(nS>11||!nS)return'';
+  const s=Math.round(sum(y.sales,nS)/10),l=M[nS-1];
+  return '<p class="sk-w">'+(rep?'今日までの売上です。会社の実績は'+l+'までの確定分なので、こちらには'+M[nS]+'からの分も入っています。':'<b>今日までの売上</b>です。「全社」の実績 '+yen(s*10)+' は'+l+'までの確定分なので、'+M[nS]+'からの分が入っているこちらのほうが新しい数字です。差の内訳は「全社」の一番上にあります。')+'</p>'}
+return {show,why};})();
 
 function render(yk){
   syncYears(yk);
@@ -352,7 +367,7 @@ function render(yk){
   let h='<div class="tiles">';
   h+='<div class="tile"><div class="lab">目標の達成率（'+lastS+'まで）'+chip(rate>=100,rate>=100?'目標超え':'目標未達')+'</div>'+
      '<div class="big num">'+rate.toFixed(1)+'<span class="u">%</span></div>'+
-     '<p class="sub num">実績 <b>'+yen(cumS)+'</b> ／ 目標 '+yen(cumT)+'</p>'+
+     '<p class="sub num">'+lastS+'までの実績 <b>'+yen(cumS)+'</b> ／ 目標 '+yen(cumT)+'</p>'+
      '<div class="bar" aria-hidden="true"><i style="width:'+Math.min(100,cumS/annT*100)+'%"></i></div>'+
      '<p class="sub num">'+annLine+'</p></div>';
   const pChip=cumP<0?'マイナス':(prevP>0&&pRatio!=null?'前年の'+pRatio.toFixed(0)+'%':(cumP>=prevP?'前年より多い':'前年より少ない'));
@@ -901,6 +916,7 @@ function score(a,B,y,now){const pd=(+D.asof.slice(0,4)-1)+D.asof.slice(4),pv=y>6
  const ys=[now,now-1,now-2,now-3].map(n=>[n,slice(B,n,n===now?D.asof:'')]).filter(x=>x[1].length);
  const T=(k,b,s_)=>`<div class="tile"><div class="lab">${k}</div><div class="big num">${b}</div><p class="sub">${s_}</p></div>`,mu=v=>`<span${neg(v)}>${big(v)}</span>`;
  $('#score').innerHTML=!a.length?'':`<div class="tiles t3">${T('売上',mu(S_(a)),`${a.length.toLocaleString()}件${pv.length?`・前年${same}は ${man(S_(pv))}`:''}`)}${T('粗利（試算）',mu(G_(a)),pv.length?`前年${same}は ${man(G_(pv))}`:'売上から材料・外注・施工・作業を引いた額')}${T('粗利率',`<span${neg(R2(a))}>${(R2(a)*100).toFixed(0)}<span class="u">%</span></span>`,dp===null?'':dp===0?`前年${same}と同じ`:`前年${same}より ${Math.abs(dp)}点 ${dp>0?'良い':'悪い'}`)}</div>
+ ${y===now&&typeof SK!=='undefined'?SK.why(rep||$('#q').value):''}
  <div class="tile jt"><div class="lab"><span>損益分岐点（原価の合計） <b class="num">${man(S_(a)-G_(a))}</b></span><span class="chip ${JC[ju(fx(S_(a),G_(a)))]}">全体で ${ka(fx(S_(a),G_(a)))}</span></div><div class="jb" role="group" aria-label="判定で絞る">${[2,1,0].map(i=>{const b=a.filter(x=>ju(fx(x.s,x.g))===i);return `<button type="button" data-j="${i}" aria-pressed="${jd===String(i)}" class="${JC[i]}"><b>${JN[i]}　${b.length.toLocaleString()}件</b><small>${JT[i]}<br>売上 ${man(S_(b))}</small></button>`}).join('')}</div><p class="fine">掛け＝売上÷原価。${ka(KL)}（粗利率${pct(1-1/KL)}）で、会社の経費まで賄える計算です。押すと、その物件だけに絞ります。</p></div>
  <div class="two"><section><h2>年度ごと</h2>${tbl(['年度','売上','粗利','率'],ys.map(([n,b])=>`<tr><td>令和${n}年度${n===now?'<small> 途中</small>':''}</td>${cells(b)}</tr>`))}</section>
  ${rep?`<section><h2>得意先（粗利が大きい順）</h2>${tbl(['得意先','売上','粗利','率'],by(a,o=>o.t).sort((p,q)=>G_(q[1])-G_(p[1])).slice(0,6).map(([k,b])=>`<tr><td class="w">${E(k)}</td>${cells(b)}</tr>`))}</section>`
